@@ -4,7 +4,7 @@
 
 | 컬럼명 | 타입 | 설명 | 예시 |
 |--------|------|------|------|
-| member_id | Integer | 회원 고유 ID, 1~20 | 1, 2, 3 |
+| member_id | Long | 회원 고유 ID, 1~20 | 1, 2, 3 |
 | nickname | String | 웹사이트 닉네임 | "happycat", "johnny99" |
 | password | String | 암호화된 비밀번호 | "$2a$12$K9X...abc" |
 | name | String | 실제 배송용 이름 | "홍길동", "John Smith" |
