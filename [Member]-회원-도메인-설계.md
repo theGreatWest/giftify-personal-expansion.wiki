@@ -12,8 +12,8 @@
 | phone | String | 전화번호 | "010-1234-5678" |
 | address | String | 배송지 주소 | "서울특별시 강남구 테헤란로 123" |
 | birth_date | Date | 생년월일 | "1990-05-15" |
-| status | String | 회원 상태, enum으로 관리 | "ACTIVE", "SUSPENDED", "DORMANT", "WITHDRAWN" |
-| role | String | 회원 권한, Enum (ADMIN / USER) | "USER", "ADMIN" |
+| status | Enum | 회원 상태, enum으로 관리 | "ACTIVE", "SUSPENDED", "DORMANT", "WITHDRAWN" |
+| role | Enum | 회원 권한, Enum (ADMIN / USER) | "USER", "ADMIN" |
 | is_seller | Boolean | 판매자 여부 | TRUE, FALSE |
 | created_at | LocalDateTime | 회원 가입 일시 | "2026-02-08T12:00:00" |
 | updated_at | LocalDateTime | 회원 정보 수정 일시 | "2026-02-08T14:30:00" |
