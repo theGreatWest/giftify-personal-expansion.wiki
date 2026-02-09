@@ -4,16 +4,16 @@
 
 | 컬럼명 | 타입 | 설명 | 예시 |
 |--------|------|------|------|
-| member_id | Long | 회원 고유 ID, 1~20 | 1, 2, 3 |
-| nickname | String | 웹사이트 닉네임 | "happycat", "johnny99" |
+| id | Long | 회원 고유 ID(unique, PK) | 1, 2, 3 |
+| nickname | String | 웹사이트 닉네임(unique) | "happycat", "johnny99" |
 | password | String | 암호화된 비밀번호 | "$2a$12$K9X...abc" |
-| name | String | 실제 배송용 이름 | "홍길동", "John Smith" |
-| email | String | 이메일 주소 | "john@example.com" |
+| name | String | 실명 | "홍길동", "John Smith" |
+| email | String | 이메일 주소(unique) | "john@example.com" |
 | phone | String | 전화번호 | "010-1234-5678" |
 | address | String | 배송지 주소 | "서울특별시 강남구 테헤란로 123" |
 | birthDate | Date | 생년월일 | "1990-05-15" |
-| status | Enum | 회원 상태, enum으로 관리 | "ACTIVE", "SUSPENDED", "DORMANT", "WITHDRAWN" |
-| role | Enum | 회원 권한, Enum (ADMIN / USER) | "USER", "ADMIN" |
+| status | Enum | 회원 상태, Enum | "ACTIVE", "SUSPENDED", "DORMANT", "WITHDRAWN" |
+| role | Enum | 회원 권한, Enum | "USER", "ADMIN" |
 | isSeller | Boolean | 판매자 여부 | TRUE, FALSE |
 | created_at | LocalDateTime | 회원 가입 일시 | "2026-02-08T12:00:00" |
 | updated_at | LocalDateTime | 회원 정보 수정 일시 | "2026-02-08T14:30:00" |
