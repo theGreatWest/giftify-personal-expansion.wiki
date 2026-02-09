@@ -21,9 +21,9 @@
 ## 2. 상태(status) 상세 (Enum)
 
 - ACTIVE → 정상 회원  
-- SUSPENDED → 정지 회원  
-- DORMANT → 휴면 회원  
-- WITHDRAWN → 탈퇴 회원  
+- SUSPENDED → 정지 회원 (규칙 위반으로 관리자에 의해 활동 정지된 회원: N개월)
+- DORMANT → 휴면 회원 (마지막으로 로그인한지 1년된 회원)
+- WITHDRAWN → 탈퇴 회원 (탈퇴 회원의 정보는 3개월 동안만 유지)
 
 ## 3. 역할(role) 상세 (Enum)
 
