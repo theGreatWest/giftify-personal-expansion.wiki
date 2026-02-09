@@ -18,14 +18,29 @@
 | created_at | LocalDateTime | 회원 가입 일시 | "2026-02-08T12:00:00" |
 | updated_at | LocalDateTime | 회원 정보 수정 일시 | "2026-02-08T14:30:00" |
 
-## 2. 상태(status) 상세 (Enum)
+## 2. 상태(status) 상세
 
 - ACTIVE → 정상 회원  
 - SUSPENDED → 정지 회원 (규칙 위반으로 관리자에 의해 활동 정지된 회원: N개월)
 - DORMANT → 휴면 회원 (마지막으로 로그인한지 1년된 회원)
-- WITHDRAWN → 탈퇴 회원 (탈퇴 회원의 정보는 3개월 동안만 유지)
+- WITHDRAWN → 탈퇴 회원 (탈퇴 회원의 정보는 3개월 동안만 유지하지만, 기한 내에 로그인 시 복구 가능)
 
-## 3. 역할(role) 상세 (Enum)
+### 📍 상태 전이 상세
+
+| From | To | 이유 | 허용 여부 |
+|--------|------|------|------|
+| ACTIVE | SUSPENDED | 관리자 제재 N개월 |  |
+| ACTIVE | DORMANT | 장기(1년) 미접속 |  |
+| ACTIVE | WITHDRAWN | 사용자 탈퇴 |  |
+| SUSPENDED | ACTIVE | N개월 정지 종료 |  |
+| DORMANT | ACTIVE | 휴면 계정 해제 |  |
+| WITHDRAWN | ACTIVE | 삭제 대기 상태 |  |
+| SUSPENDED | WITHDRAWN | 증적/법적 보존 | ❌ |
+| DORMANT | WITHDRAWN | 데이터 보존 정책상 직접 탈퇴 불가 | ❌ |
+| WITHDRAWN | SUSPENDED | 탈퇴 계정이므로 제재 대상에서 제외 | ❌ |
+| WITHDRAWN | DORMANT | 탈퇴 계정이므로 휴면 개념 적용 불가  | ❌ |
+
+## 3. 역할(role) 상세
 
 - USER → 일반 회원 (구매자 및 판매자 가능)  
 - ADMIN → 관리자  
@@ -34,7 +49,7 @@
 
 - nickname, email, phone은 고유 값으로 관리  
 - 비밀번호는 반드시 암호화(hash) 저장  
-- is_seller flag로 판매자 여부를 즉시 확인 가능  
+- is_seller 플래그로 판매자 여부를 즉시 확인 가능  
 - 판매자 관련 상세 정보(사업자 번호, 상점명 등)는 판매자 테이블에서 관리  
 - LocalDateTime으로 가입일/수정일 관리  
 - 배송용 name, address, phone 및 주문/연령 확인용 birth_date 포함
