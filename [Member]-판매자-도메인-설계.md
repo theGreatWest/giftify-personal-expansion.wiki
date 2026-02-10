@@ -38,7 +38,7 @@
 | From | To | 이유 | 허용 여부 |
 |------|------|------|------|
 | PENDING | ACTIVE | 관리자 승인 |  |
-| PENDING | REJECTED | 서류 미비 / 정책 미충족 |  |
+| PENDING | REJECTED | 서류 미비 |  |
 | ACTIVE | SUSPENDED | 정책 위반 / 운영 제재 |  |
 | SUSPENDED | ACTIVE | 제재 해제 |  |
 | REJECTED | PENDING | 재신청 |  |
@@ -46,6 +46,8 @@
 | REJECTED | ACTIVE | 관리자 승인 프로세스 생략 불가 | ❌ |
 
 > ❗ Seller의 상태는 **관리자 개입 없이는 ACTIVE가 될 수 없음**
+
+> ❗ 판매자 등록을 위해 **정산 정책 동의는 필수**
 
 ---
 
@@ -76,8 +78,8 @@
 ## 5. 도메인 규칙 (핵심)
 
 - ACTIVE 상태가 아닌 Seller는 상품 등록 ❌
-- settlement_agreement = false 인 경우 승인 불가
-- BUSINESS 타입은 사업자 정보(nullable인 필드 4개) 필수
+- settlement_agreement = false 인 경우 판매자 등록 불가능
+- 개인 사업자가 아닌 BUSINESS 타입은 사업자 정보(nullable인 필드 4개) 필수
 - 정산 정보는 **법적 책임의 종착지**이므로 변경 시 이력 관리 필요
 
 ---
